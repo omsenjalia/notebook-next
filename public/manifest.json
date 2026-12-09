@@ -1,0 +1,10 @@
+{
+  "$schema": "https://json.schemastore.org/web-manifest-combined.json",
+  "name": "Notebook",
+  "short_name": "Notebook",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#fafbed",
+  "theme_color": "#fafbed",
+  "description": "A personal notebook and portfolio."
+}
