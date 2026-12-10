@@ -1,0 +1,275 @@
+269/269 checks passed
+worst reversal 0.0000
+reader worst frame 7.1ms
+scene worst frame 173.6ms (software: true)
+draw calls 57
+
+PASS desktop/scroll/blog: state reading
+PASS desktop/scroll/blog: book is blog
+PASS desktop/scroll/blog: reader mounted
+PASS desktop/scroll/blog: state explore
+PASS desktop/scroll/projects: state reading
+PASS desktop/scroll/projects: book is projects
+PASS desktop/scroll/projects: reader mounted
+PASS desktop/scroll/projects: state explore
+PASS desktop/scroll/resume: state reading
+PASS desktop/scroll/resume: book is resume
+PASS desktop/scroll/resume: reader mounted
+PASS desktop/scroll/resume: state explore
+PASS desktop/scroll/about: state reading
+PASS desktop/scroll/about: book is about
+PASS desktop/scroll/about: reader mounted
+PASS desktop/scroll/about: state explore
+PASS desktop/scroll/contact: state reading
+PASS desktop/scroll/contact: book is contact
+PASS desktop/scroll/contact: reader mounted
+PASS desktop/scroll/contact: state explore
+PASS desktop/scroll/credits: state reading
+PASS desktop/scroll/credits: book is credits
+PASS desktop/scroll/credits: reader mounted
+PASS desktop/scroll/credits: state explore
+PASS desktop/direct/blog: state reading
+PASS desktop/direct/blog: book is blog
+PASS desktop/direct/blog: reader mounted
+PASS desktop/direct/blog: state explore
+PASS desktop/direct/blog: direct open
+PASS desktop/direct/projects: state reading
+PASS desktop/direct/projects: book is projects
+PASS desktop/direct/projects: reader mounted
+PASS desktop/direct/projects: state explore
+PASS desktop/direct/projects: direct open
+PASS desktop/direct/resume: state reading
+PASS desktop/direct/resume: book is resume
+PASS desktop/direct/resume: reader mounted
+PASS desktop/direct/resume: state explore
+PASS desktop/direct/resume: direct open
+PASS desktop/direct/about: state reading
+PASS desktop/direct/about: book is about
+PASS desktop/direct/about: reader mounted
+PASS desktop/direct/about: state explore
+PASS desktop/direct/about: direct open
+PASS desktop/direct/contact: state reading
+PASS desktop/direct/contact: book is contact
+PASS desktop/direct/contact: reader mounted
+PASS desktop/direct/contact: state explore
+PASS desktop/direct/contact: direct open
+PASS desktop/direct/credits: state reading
+PASS desktop/direct/credits: book is credits
+PASS desktop/direct/credits: reader mounted
+PASS desktop/direct/credits: state explore
+PASS desktop/direct/credits: direct open
+PASS desktop/reduced/blog: state reading
+PASS desktop/reduced/blog: book is blog
+PASS desktop/reduced/blog: reader mounted
+PASS desktop/reduced/blog: state explore
+PASS desktop/reduced/projects: state reading
+PASS desktop/reduced/projects: book is projects
+PASS desktop/reduced/projects: reader mounted
+PASS desktop/reduced/projects: state explore
+PASS desktop/reduced/resume: state reading
+PASS desktop/reduced/resume: book is resume
+PASS desktop/reduced/resume: reader mounted
+PASS desktop/reduced/resume: state explore
+PASS desktop/reduced/about: state reading
+PASS desktop/reduced/about: book is about
+PASS desktop/reduced/about: reader mounted
+PASS desktop/reduced/about: state explore
+PASS desktop/reduced/contact: state reading
+PASS desktop/reduced/contact: book is contact
+PASS desktop/reduced/contact: reader mounted
+PASS desktop/reduced/contact: state explore
+PASS desktop/reduced/credits: state reading
+PASS desktop/reduced/credits: book is credits
+PASS desktop/reduced/credits: reader mounted
+PASS desktop/reduced/credits: state explore
+PASS tablet/scroll/blog: state reading
+PASS tablet/scroll/blog: book is blog
+PASS tablet/scroll/blog: reader mounted
+PASS tablet/scroll/blog: state explore
+PASS tablet/scroll/projects: state reading
+PASS tablet/scroll/projects: book is projects
+PASS tablet/scroll/projects: reader mounted
+PASS tablet/scroll/projects: state explore
+PASS tablet/scroll/resume: state reading
+PASS tablet/scroll/resume: book is resume
+PASS tablet/scroll/resume: reader mounted
+PASS tablet/scroll/resume: state explore
+PASS tablet/scroll/about: state reading
+PASS tablet/scroll/about: book is about
+PASS tablet/scroll/about: reader mounted
+PASS tablet/scroll/about: state explore
+PASS tablet/scroll/contact: state reading
+PASS tablet/scroll/contact: book is contact
+PASS tablet/scroll/contact: reader mounted
+PASS tablet/scroll/contact: state explore
+PASS tablet/scroll/credits: state reading
+PASS tablet/scroll/credits: book is credits
+PASS tablet/scroll/credits: reader mounted
+PASS tablet/scroll/credits: state explore
+PASS tablet/direct/blog: state reading
+PASS tablet/direct/blog: book is blog
+PASS tablet/direct/blog: reader mounted
+PASS tablet/direct/blog: state explore
+PASS tablet/direct/blog: direct open
+PASS tablet/direct/projects: state reading
+PASS tablet/direct/projects: book is projects
+PASS tablet/direct/projects: reader mounted
+PASS tablet/direct/projects: state explore
+PASS tablet/direct/projects: direct open
+PASS tablet/direct/resume: state reading
+PASS tablet/direct/resume: book is resume
+PASS tablet/direct/resume: reader mounted
+PASS tablet/direct/resume: state explore
+PASS tablet/direct/resume: direct open
+PASS tablet/direct/about: state reading
+PASS tablet/direct/about: book is about
+PASS tablet/direct/about: reader mounted
+PASS tablet/direct/about: state explore
+PASS tablet/direct/about: direct open
+PASS tablet/direct/contact: state reading
+PASS tablet/direct/contact: book is contact
+PASS tablet/direct/contact: reader mounted
+PASS tablet/direct/contact: state explore
+PASS tablet/direct/contact: direct open
+PASS tablet/direct/credits: state reading
+PASS tablet/direct/credits: book is credits
+PASS tablet/direct/credits: reader mounted
+PASS tablet/direct/credits: state explore
+PASS tablet/direct/credits: direct open
+PASS tablet/reduced/blog: state reading
+PASS tablet/reduced/blog: book is blog
+PASS tablet/reduced/blog: reader mounted
+PASS tablet/reduced/blog: state explore
+PASS tablet/reduced/projects: state reading
+PASS tablet/reduced/projects: book is projects
+PASS tablet/reduced/projects: reader mounted
+PASS tablet/reduced/projects: state explore
+PASS tablet/reduced/resume: state reading
+PASS tablet/reduced/resume: book is resume
+PASS tablet/reduced/resume: reader mounted
+PASS tablet/reduced/resume: state explore
+PASS tablet/reduced/about: state reading
+PASS tablet/reduced/about: book is about
+PASS tablet/reduced/about: reader mounted
+PASS tablet/reduced/about: state explore
+PASS tablet/reduced/contact: state reading
+PASS tablet/reduced/contact: book is contact
+PASS tablet/reduced/contact: reader mounted
+PASS tablet/reduced/contact: state explore
+PASS tablet/reduced/credits: state reading
+PASS tablet/reduced/credits: book is credits
+PASS tablet/reduced/credits: reader mounted
+PASS tablet/reduced/credits: state explore
+PASS phone/scroll/blog: state reading
+PASS phone/scroll/blog: book is blog
+PASS phone/scroll/blog: reader mounted
+PASS phone/scroll/blog: state explore
+PASS phone/scroll/projects: state reading
+PASS phone/scroll/projects: book is projects
+PASS phone/scroll/projects: reader mounted
+PASS phone/scroll/projects: state explore
+PASS phone/scroll/resume: state reading
+PASS phone/scroll/resume: book is resume
+PASS phone/scroll/resume: reader mounted
+PASS phone/scroll/resume: state explore
+PASS phone/scroll/about: state reading
+PASS phone/scroll/about: book is about
+PASS phone/scroll/about: reader mounted
+PASS phone/scroll/about: state explore
+PASS phone/scroll/contact: state reading
+PASS phone/scroll/contact: book is contact
+PASS phone/scroll/contact: reader mounted
+PASS phone/scroll/contact: state explore
+PASS phone/scroll/credits: state reading
+PASS phone/scroll/credits: book is credits
+PASS phone/scroll/credits: reader mounted
+PASS phone/scroll/credits: state explore
+PASS phone/direct/blog: state reading
+PASS phone/direct/blog: book is blog
+PASS phone/direct/blog: reader mounted
+PASS phone/direct/blog: state explore
+PASS phone/direct/blog: direct open
+PASS phone/direct/projects: state reading
+PASS phone/direct/projects: book is projects
+PASS phone/direct/projects: reader mounted
+PASS phone/direct/projects: state explore
+PASS phone/direct/projects: direct open
+PASS phone/direct/resume: state reading
+PASS phone/direct/resume: book is resume
+PASS phone/direct/resume: reader mounted
+PASS phone/direct/resume: state explore
+PASS phone/direct/resume: direct open
+PASS phone/direct/about: state reading
+PASS phone/direct/about: book is about
+PASS phone/direct/about: reader mounted
+PASS phone/direct/about: state explore
+PASS phone/direct/about: direct open
+PASS phone/direct/contact: state reading
+PASS phone/direct/contact: book is contact
+PASS phone/direct/contact: reader mounted
+PASS phone/direct/contact: state explore
+PASS phone/direct/contact: direct open
+PASS phone/direct/credits: state reading
+PASS phone/direct/credits: book is credits
+PASS phone/direct/credits: reader mounted
+PASS phone/direct/credits: state explore
+PASS phone/direct/credits: direct open
+PASS phone/reduced/blog: state reading
+PASS phone/reduced/blog: book is blog
+PASS phone/reduced/blog: reader mounted
+PASS phone/reduced/blog: state explore
+PASS phone/reduced/projects: state reading
+PASS phone/reduced/projects: book is projects
+PASS phone/reduced/projects: reader mounted
+PASS phone/reduced/projects: state explore
+PASS phone/reduced/resume: state reading
+PASS phone/reduced/resume: book is resume
+PASS phone/reduced/resume: reader mounted
+PASS phone/reduced/resume: state explore
+PASS phone/reduced/about: state reading
+PASS phone/reduced/about: book is about
+PASS phone/reduced/about: reader mounted
+PASS phone/reduced/about: state explore
+PASS phone/reduced/contact: state reading
+PASS phone/reduced/contact: book is contact
+PASS phone/reduced/contact: reader mounted
+PASS phone/reduced/contact: state explore
+PASS phone/reduced/credits: state reading
+PASS phone/reduced/credits: book is credits
+PASS phone/reduced/credits: reader mounted
+PASS phone/reduced/credits: state explore
+PASS blog: TOC action
+PASS blog: bookmarks action
+PASS blog: page box
+PASS blog: navigation
+PASS projects: TOC action
+PASS projects: bookmarks action
+PASS projects: page box
+PASS projects: navigation
+PASS resume: TOC action
+PASS resume: bookmarks action
+PASS resume: page box
+PASS resume: navigation
+PASS about: TOC action
+PASS about: bookmarks action
+PASS about: page box
+PASS about: navigation
+PASS contact: TOC action
+PASS contact: bookmarks action
+PASS contact: page box
+PASS contact: navigation
+PASS credits: TOC action
+PASS credits: bookmarks action
+PASS credits: page box
+PASS credits: navigation
+PASS scroll: 20-step reversibility ≤ 0.002
+PASS scroll: returns to start ≤ 0.002
+PASS reader: library canvas still mounted
+PASS reader: dim library backdrop
+PASS frames: reader 0 over 32ms (0)
+PASS software WebGL ceiling: 98/140 frames >32ms, worst 173.6ms
+PASS draw calls ≤ 60 (57)
+PASS engraved titles on every book (6)
+PASS 32px procedural tiles (32)
+PASS bump maps on hardware (0; software true)
+PASS console: no errors

@@ -37,6 +37,8 @@ type Props = {
   storageKey?: string;
   /** Start on the shelf (default) or straight in the open book. */
   startOnShelf?: boolean;
+  /** Called after the close animation finishes, so a host scene can take over. */
+  onExit?: () => void;
 };
 
 const FLIP_STEP = 55; // ms between two sheets, like the original
@@ -162,6 +164,9 @@ export const BookReader = component$<Props>((props) => {
   const tiltRaf = useRef(0);
 
   const storeKey = props.storageKey ?? "notebook-bookmarks-v1";
+  /** Latest host callback; a changing prop must not stale-close the host. */
+  const exitRef = useRef(props.onExit);
+  exitRef.current = props.onExit;
 
   const setShelfRef = useCallback(
     (element: HTMLDivElement | null) => {
@@ -304,6 +309,7 @@ export const BookReader = component$<Props>((props) => {
           flipped.value = 0;
           unflippedSheets.value = new Set();
           view.value = "shelf";
+          exitRef.current?.();
         }, 220),
       );
       return;
@@ -326,6 +332,7 @@ export const BookReader = component$<Props>((props) => {
         unflippedSheets.value = new Set();
         mobileSide.value = 0;
         view.value = "shelf";
+        exitRef.current?.();
       }, 420 + Math.max(steps - 1, 0) * FLIP_STEP + 1050),
     );
   });

@@ -1,6 +1,6 @@
-import { Notebook } from "@/components/notebook/notebook";
+import { Portfolio } from "@/components/portfolio/portfolio";
 
-/** The whole site is a single page: the notebook. */
+/** The whole site is a single page: the enchanting library. */
 export default function Home() {
-  return <Notebook />;
+  return <Portfolio />;
 }

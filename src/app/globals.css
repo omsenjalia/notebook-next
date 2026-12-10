@@ -158,6 +158,30 @@ h6,
   background: color-mix(in srgb, var(--color-book) 55%, transparent);
 }
 
+/*
+ * Focus rings.
+ *
+ * Firefox (and therefore Zen) paints its own UA ring for `:-moz-focusring`.
+ * After a mouse click that shows up as a hard black box around the element,
+ * which reads like an outline appearing "on hover" while the user moves on to
+ * something else. Replace it with the notebook's own amber ring, and only for
+ * keyboard focus (`:focus-visible`).
+ */
+@layer base {
+  :focus:not(:focus-visible) {
+    outline: none;
+  }
+
+  :-moz-focusring {
+    outline: none;
+  }
+
+  :focus-visible {
+    outline: 2px solid #b45309;
+    outline-offset: 2px;
+  }
+}
+
 /* Thin, unobtrusive scrollbars inside book pages */
 .book-scroll {
   scrollbar-width: thin;

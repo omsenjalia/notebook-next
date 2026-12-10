@@ -104,6 +104,47 @@ Spread `0` is the cover/TOC; spread `N` shows printed pages `2N - 1` and `2N`.
 The TOC uses a height budget (`PAGE_BUDGET` in `data.ts`) — changing it shifts
 TOC pagination and every `?page=` deep link.
 
+## The enchanting library
+
+The home page is now a Minecraft-styled enchanting room. Six books — Blog,
+Projects, Resume, About, Contact and Credits — start on the shelves.
+
+| Control | What it does |
+| --- | --- |
+| Scroll / wheel / arrow up-down | Books leave the shelves, orbit the table twice and settle in front of it. Scrolling back retraces the path exactly. |
+| Click a displayed book | Opens that book in the inherited `BookReader` (same TOC, bookmarks, deep links, keyboard and print). |
+| `Scroll animation on/off` | Switches to direct mode: books glow on the shelf, hover highlights them, click opens directly. |
+| `← Library` / `↓` / `Esc` | Closes the book with the original animation and returns to the room. |
+| `Next: <book> →` | Reads the next section without going back to the shelf. |
+| Phone | Direct mode by default: six glowing books, tap to open, swipe to turn pages. |
+
+Each 3D book has its section name gilded on the front board, and every book
+faces the camera on the shelf so the title stays readable from either wall.
+Opening a book keeps the dimmed library visible behind the pages; the hover
+label is clamped to the viewport so it never disappears behind the header or
+the shelf bar.
+
+Everything about the library comes from one file,
+`src/components/portfolio/sections.ts`: section names, palette, art and page
+copy. The 3D room and each open book share the section colour. All textures are
+generated at runtime as 32px procedural tiles with paired bump maps (wood grain
+and knots, chipped brick mortar, crystalline obsidian, stitched leather, woven
+carpet), so no Minecraft asset files are bundled or shipped. Software WebGL
+drops the bump maps to protect frame rate.
+
+### Verification
+
+With the production server running on port 3000:
+
+```bash
+npm run verify
+```
+
+The suite covers six books × three input modes × three viewports × three
+states, plus scroll reversibility, inherited reader invariants, frame timing
+and draw-call cost. Results are written to `verification/result.txt`;
+screenshots to `verification/shots/`.
+
 ## Project structure
 
 ```
@@ -116,6 +157,10 @@ src/
     notebook/
       data.ts             all placeholder content + TOC pagination + page index
       notebook.tsx        demo instance of the reusable reader
+    portfolio/
+      portfolio.tsx       scene ⇄ reader host, scroll timeline, mode toggle
+      enchant-scene.tsx   one parametric Three.js room for all six books
+      sections.ts         the only content/palette file for the library
     book/
       reader.tsx          state machine: shelf → opening → reading; navigation,
                           deep links, bookmarks, keyboard, pointer effects
