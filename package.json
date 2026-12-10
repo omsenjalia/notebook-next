@@ -23,7 +23,7 @@
     "@types/three": "^0.180.0",
     "eslint": "^10",
     "eslint-config-next": "16.5.1",
-    "puppeteer-core": "^24.31.0",
+    "puppeteer-core": "^26.1.0",
     "tailwindcss": "4.3.3",
     "typescript": "^5"
   }
