@@ -197,7 +197,14 @@ export function Portfolio() {
       />
 
       {!activeId && (
-        <div className="scene-ui">
+        <div
+          className="scene-ui"
+          style={{
+            opacity: mode === "scroll" && progress < 0.02 ? 0 : 1,
+            pointerEvents: mode === "scroll" && progress < 0.02 ? "none" : "auto",
+            transition: "opacity 0.35s ease",
+          }}
+        >
           <div className="scene-progress" aria-hidden="true">
             <span style={{ transform: `scaleX(${progress})` }} />
           </div>

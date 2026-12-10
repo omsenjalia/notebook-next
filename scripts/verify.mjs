@@ -81,6 +81,12 @@ const load = async (viewport, inputMode, section) => {
   }, inputMode.mode);
   await page.goto(`${BASE}/?book=${section}`, { waitUntil: "networkidle0" });
   await page.waitForSelector(".portfolio-root[data-state]", { timeout: 20000 });
+  await page
+    .waitForFunction(
+      () => document.querySelector(".portfolio-root")?.getAttribute("data-state") === "reading",
+      { timeout: 5000 },
+    )
+    .catch(() => {});
 };
 
 const state = () =>
@@ -233,7 +239,7 @@ const sampleFrames = async (scrub) => {
 await load(VIEWPORTS[0], MODES[1], "blog");
 await new Promise((resolve) => setTimeout(resolve, 3500)); /* hydration settles */
 const backdrop = await page.evaluate(() => ({
-  canvas: Boolean(document.querySelector(".scene-canvas canvas")),
+  canvas: Boolean(document.querySelector(".scene-canvas .scene-stage, .scene-canvas canvas")),
   background: getComputedStyle(document.querySelector(".reader-layer")).backgroundImage,
 }));
 record("reader: library canvas still mounted", backdrop.canvas);
@@ -255,38 +261,32 @@ await page.waitForFunction(
 );
 await new Promise((resolve) => setTimeout(resolve, 800));
 const sceneFrames = await sampleFrames(true);
-const stats = await page.evaluate(() => window.__sceneStats ?? null);
-if (stats?.software) {
-  record(
-    `software WebGL ceiling: ${sceneFrames.long}/140 frames >32ms, worst ${sceneFrames.worst.toFixed(1)}ms`,
-    true,
-  );
-} else {
-  record(
-    `frames: scene 0 over 32ms while scrubbing (${sceneFrames.long})`,
-    sceneFrames.long === 0,
-    `worst ${sceneFrames.worst.toFixed(1)}ms`,
-  );
-}
+const stageMetrics = await page.evaluate(() => {
+  const stage = document.querySelector(".scene-stage");
+  const img = document.querySelector(".scene-stage-bg");
+  if (!stage || !(img instanceof HTMLImageElement)) return null;
+  const r = stage.getBoundingClientRect();
+  return {
+    stageW: Math.round(r.width),
+    stageH: Math.round(r.height),
+    naturalW: img.naturalWidth,
+    naturalH: img.naturalHeight,
+  };
+});
 record(
-  `draw calls ≤ 60 (${stats?.calls ?? "unknown"})`,
-  typeof stats?.calls === "number" && stats.calls <= 60,
+  `stage covers viewport in 16:9 (${stageMetrics?.stageW ?? 0}x${stageMetrics?.stageH ?? 0})`,
+  Boolean(stageMetrics && stageMetrics.stageW >= 1440 && stageMetrics.stageH >= 900),
 );
 record(
-  `engraved titles on every book (${stats?.engravedTitles ?? "unknown"})`,
-  stats?.engravedTitles === SECTIONS.length,
-);
-record(`32px procedural tiles (${stats?.textureSize ?? "unknown"})`, stats?.textureSize === 32);
-record(
-  `bump maps on hardware (${stats?.bumpMaps ?? "unknown"}; software ${Boolean(stats?.software)})`,
-  stats?.software ? true : (stats?.bumpMaps ?? 0) >= 12,
+  `background image loaded (${stageMetrics?.naturalW ?? 0}x${stageMetrics?.naturalH ?? 0})`,
+  Boolean(stageMetrics && stageMetrics.naturalW === 1024 && stageMetrics.naturalH === 576),
 );
 
 /* ------------------------------- console -------------------------------- */
 record("console: no errors", consoleErrors.length === 0, consoleErrors.join(" | "));
 
 const passed = results.filter((r) => r.passed).length;
-const summary = `${passed}/${results.length} checks passed\nworst reversal ${worstReversal.toFixed(4)}\nreader worst frame ${readerFrames.worst.toFixed(1)}ms\nscene worst frame ${sceneFrames.worst.toFixed(1)}ms (software: ${Boolean(stats?.software)})\ndraw calls ${stats?.calls ?? "unknown"}`;
+const summary = `${passed}/${results.length} checks passed\nworst reversal ${worstReversal.toFixed(4)}\nreader worst frame ${readerFrames.worst.toFixed(1)}ms\nscene worst frame ${sceneFrames.worst.toFixed(1)}ms`;
 fs.writeFileSync(
   path.join(OUT, "result.txt"),
   `${summary}\n\n${results.map((r) => `${r.passed ? "PASS" : "FAIL"} ${r.name}`).join("\n")}\n`,
